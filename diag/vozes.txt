@@ -1,0 +1,4 @@
+senha com 0 caracteres (esperado 32)
+gpg: gcry_kdf_derive failed: Invalid data
+gpg: encrypted with 1 passphrase
+gpg: decryption failed: Bad session key
