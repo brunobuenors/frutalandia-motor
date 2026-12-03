@@ -1,8 +1,8 @@
 {
   "saida": "audio/teste",
   "falas": [
-    {"id": "anteriormente-a", "texto": "Anteriormente em Pomária. O Zeca foi condenado à Centrífuga.", "temperature": 0.6, "cfg": 0.5, "exaggeration": 0.5},
-    {"id": "anteriormente-b", "texto": "Anteriormente em Pomária. O Zeca foi condenado à Sentrífuga.", "temperature": 0.6, "cfg": 0.5, "exaggeration": 0.5},
-    {"id": "anteriormente-c", "texto": "Anteriormente em Pomária, o Zeca foi mandado para a Centrífuga.", "temperature": 0.5, "cfg": 0.6, "exaggeration": 0.45}
+    {"id": "juca-a", "voz": "juca", "texto": "Pai, eu ainda guardo a tua foto. Um dia eu vou descobrir o que fizeram contigo.", "temperature": 0.6, "cfg": 0.5, "exaggeration": 0.5},
+    {"id": "juca-b", "voz": "juca-antiga", "texto": "Pai, eu ainda guardo a tua foto. Um dia eu vou descobrir o que fizeram contigo.", "temperature": 0.6, "cfg": 0.5, "exaggeration": 0.5},
+    {"id": "juca-c", "voz": "juca", "texto": "Pai, eu ainda guardo a tua foto. Um dia eu vou descobrir o que fizeram contigo.", "temperature": 0.5, "cfg": 0.3, "exaggeration": 0.7}
   ]
 }
