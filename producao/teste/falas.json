@@ -1,0 +1,7 @@
+{
+  "saida": "audio/teste",
+  "falas": [
+    {"id": "juca-teste", "voz": "juca", "texto": "Pai... eu ainda guardo a tua foto. Um dia eu vou descobrir o que fizeram contigo."},
+    {"id": "narrador-teste", "texto": "Anteriormente em Pomária... o Zeca foi condenado à Centrífuga."}
+  ]
+}
