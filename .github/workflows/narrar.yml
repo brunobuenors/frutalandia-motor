@@ -43,7 +43,14 @@ jobs:
         env:
           VOZES_SENHA: ${{ secrets.VOZES_SENHA }}
         run: |
-          for f in audio/*.wav.gpg; do gpg --batch --yes --pinentry-mode loopback --passphrase "$VOZES_SENHA" -d -o "${f%.gpg}" "$f"; done
+          git config user.name "frutalandia-bot"; git config user.email "frutalandia-bot@users.noreply.github.com"
+          SENHA="$(printf '%s' "$VOZES_SENHA" | tr -d '[:space:]')"
+          for f in audio/*.wav.gpg; do
+            if ! gpg --batch --yes --pinentry-mode loopback --passphrase "$SENHA" -d -o "${f%.gpg}" "$f" 2> /tmp/gpg.err; then
+              mkdir -p diag; { echo "senha com ${#SENHA} caracteres (esperado 32)"; tail -3 /tmp/gpg.err; } > diag/vozes.txt
+              git add diag && git commit -q -m "diag vozes" && git push -q origin HEAD:main; exit 1
+            fi
+          done
       - name: Narrar
         env:
           SOMENTE: ${{ inputs.somente }}
