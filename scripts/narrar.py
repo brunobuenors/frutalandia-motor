@@ -36,9 +36,17 @@ for fala in cfg["falas"]:
         texto = re.sub(rf"\b{palavra}\b", som, texto)
     t0 = time.time()
     wav = model.generate(texto, language_id=cfg.get("idioma", "pt"), audio_prompt_path=str(ROOT / VOZES[fala["voz"]]) if fala.get("voz") else ref,
-                         exaggeration=fala.get("exaggeration", cfg.get("exaggeration", 0.6)),
-                         cfg_weight=fala.get("cfg", cfg.get("cfg", 0.4)),
-                         temperature=fala.get("temperature", 0.8))
+                         exaggeration=fala.get("exaggeration", cfg.get("exaggeration", 0.5)),
+                         cfg_weight=fala.get("cfg", cfg.get("cfg", 0.5)),
+                         temperature=fala.get("temperature", cfg.get("temperature", 0.6)))
+    # corta o ruído do fim: acha o último trecho com voz e faz um fade curto
+    a = wav[0]; env = a.abs().unfold(0, 480, 240).mean(1)
+    voz = (env > env.max() * 0.08).nonzero()
+    if len(voz):
+        fim = min(a.shape[0], int(voz[-1]) * 240 + 480 + int(0.15 * model.sr))
+        a = a[:fim].clone(); n = min(int(0.12 * model.sr), a.shape[0])
+        a[-n:] *= torch.linspace(1, 0, n)
+        wav = a.unsqueeze(0)
     torchaudio.save(str(destino), wav, model.sr)
     git_salvar([destino], f"narração: {cfg['saida']}/{fid}")
     log(f"{fid}: PRONTO em {time.time()-t0:.0f}s")
