@@ -1,0 +1,45 @@
+#!/usr/bin/env python3
+"""Gera falas com o locutor próprio (Chatterbox multilíngue, voz clonada do arquivo de referência).
+Uso: python scripts/narrar.py producao/<pasta>/falas.json
+Cada fala pode ter "voz": "narrador" | "juca" | "cida" (padrão: narrador)."""
+import json, os, re, sys, time
+from pathlib import Path
+import torch, torchaudio
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+from gerar import git_salvar, log  # noqa: E402
+
+cfg = json.loads((ROOT / sys.argv[1]).read_text(encoding="utf-8"))
+saida = ROOT / cfg["saida"]; saida.mkdir(parents=True, exist_ok=True)
+VOZES = {"narrador": "audio/referencia-locutor-bruno-bueno.wav", "juca": "audio/referencia-juca.wav", "cida": "audio/referencia-cida.wav"}
+ref = str(ROOT / cfg.get("referencia", VOZES["narrador"]))
+PRONUNCIA = json.loads((ROOT / "producao" / "pronuncia.json").read_text(encoding="utf-8")) if (ROOT / "producao" / "pronuncia.json").exists() else {}
+so = set(filter(None, (os.environ.get("SOMENTE") or "").replace(" ", "").split(",")))
+
+from chatterbox.mtl_tts import ChatterboxMultilingualTTS  # noqa: E402
+_load = torch.load
+torch.load = lambda *a, **k: _load(*a, **{**k, "map_location": torch.device("cpu")})
+log("Carregando o locutor...")
+model = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
+
+for fala in cfg["falas"]:
+    fid = fala["id"]
+    if so and fid not in so:
+        continue
+    destino = saida / f"{fid}.wav"
+    if destino.exists() and not so and not fala.get("refazer"):
+        log(f"{fid}: já existe, pulando."); continue
+    texto = re.sub(r"\[[^\]]*\]", " ", fala["texto"])  # remove marcações tipo [pausa]
+    texto = re.sub(r"\s+", " ", texto).strip()
+    for palavra, som in {**PRONUNCIA, **cfg.get("pronuncia", {})}.items():
+        texto = re.sub(rf"\b{palavra}\b", som, texto)
+    t0 = time.time()
+    wav = model.generate(texto, language_id=cfg.get("idioma", "pt"), audio_prompt_path=str(ROOT / VOZES[fala["voz"]]) if fala.get("voz") else ref,
+                         exaggeration=fala.get("exaggeration", cfg.get("exaggeration", 0.6)),
+                         cfg_weight=fala.get("cfg", cfg.get("cfg", 0.4)),
+                         temperature=fala.get("temperature", 0.8))
+    torchaudio.save(str(destino), wav, model.sr)
+    git_salvar([destino], f"narração: {cfg['saida']}/{fid}")
+    log(f"{fid}: PRONTO em {time.time()-t0:.0f}s")
+log("Concluído.")
