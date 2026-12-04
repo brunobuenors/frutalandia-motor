@@ -1,0 +1,19 @@
+name: HF - descobrir Spaces
+on:
+  workflow_dispatch:
+    inputs:
+      spaces:
+        description: "Spaces separados por espaço"
+        required: true
+jobs:
+  ver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q gradio_client huggingface_hub
+      - name: Conferir conta
+        env: { HF_TOKEN: "${{ secrets.HF_TOKEN }}" }
+        run: python -c "import os;from huggingface_hub import whoami;w=whoami(token=os.environ['HF_TOKEN'].strip());print('conta:',w.get('name'),'| tipo:',w.get('type'),'| pro:',w.get('isPro'))"
+      - env: { HF_TOKEN: "${{ secrets.HF_TOKEN }}" }
+        run: python scripts/hf/descobrir.py ${{ inputs.spaces }}
