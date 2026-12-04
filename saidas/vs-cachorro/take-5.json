@@ -1,0 +1,5 @@
+{
+  "status": "falhou",
+  "tarefa": "d3e1f7a543be",
+  "mensagem": "Agnes 视频队列已满（HTTP 503 · video_queue_full），重试 80 分钟后仍未排进队，本次未生成任务（不消耗配额）。建议错峰重试或换用其他视频模型。 另据上游官方说明，预计 2026-10-26 12:00（北京时间）后，503、queue is full 等问题将有较大改善。"
+}
