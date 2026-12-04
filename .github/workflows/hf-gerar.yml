@@ -1,4 +1,4 @@
-name: HF - gerar cena (Wan 2.2)
+name: HF - gerar cena
 on:
   workflow_dispatch:
     inputs:
@@ -6,6 +6,7 @@ on:
       prompt: { description: "O que acontece na cena", required: true }
       saida: { description: "Arquivo de saída (ex.: saidas/teste/hf/cena1.mp4)", required: true }
       duracao: { description: "Segundos", required: false, default: "5" }
+      modelo: { description: "wan (sem som) ou ltx (com som)", required: false, default: "wan" }
 permissions:
   contents: write
 jobs:
@@ -17,7 +18,7 @@ jobs:
       - run: pip install -q gradio_client
       - name: Gerar
         env: { HF_TOKEN: "${{ secrets.HF_TOKEN }}", DURACAO: "${{ inputs.duracao }}" }
-        run: python scripts/hf/gerar_wan.py "${{ inputs.imagem }}" "${{ inputs.prompt }}" "${{ inputs.saida }}"
+        run: python scripts/hf/gerar_${{ inputs.modelo }}.py "${{ inputs.imagem }}" "${{ inputs.prompt }}" "${{ inputs.saida }}"
       - name: Salvar
         run: |
           git config user.name "frutalandia-bot"; git config user.email "frutalandia-bot@users.noreply.github.com"
