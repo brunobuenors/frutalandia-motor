@@ -19,8 +19,10 @@ os.makedirs("/kaggle/working/_refs", exist_ok=True)
 for _n, _b in json.loads({json.dumps(json.dumps(imgs))}).items():
     open(os.path.join("/kaggle/working/_refs", _n), "wb").write(base64.b64decode(_b))
 '''
+def b64(t):
+    return base64.b64encode(t.encode("utf-8")).decode()
 def bloco(codigo, i):
-    return f"\n# ===== parte {i} =====\nexec(compile({json.dumps(codigo)}, 'parte{i}', 'exec'), globals())\n"
+    return f"\n# ===== parte {i} =====\nexec(compile(base64.b64decode('{b64(codigo)}').decode('utf-8'), 'parte{i}', 'exec'), globals())\n"
 fim = '''
 import shutil
 shutil.rmtree("/kaggle/working/Wan2GP", ignore_errors=True)
@@ -31,7 +33,7 @@ for _x in os.listdir("/kaggle/working"):
 '''
 rodar3 = f'''
 os.chdir("/kaggle/working")
-open("/kaggle/working/parte3.py", "w").write({json.dumps(partes[2])})
+open("/kaggle/working/parte3.py", "w", encoding="utf-8").write(base64.b64decode('{b64(partes[2])}').decode('utf-8'))
 _r = subprocess.run([sys.executable, "-u", "/kaggle/working/parte3.py"])
 print("parte3 terminou com código", _r.returncode, flush=True)
 '''
