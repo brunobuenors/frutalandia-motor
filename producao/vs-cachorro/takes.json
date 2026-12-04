@@ -1,0 +1,12 @@
+{
+  "episodio": "vs-cachorro",
+  "estilo": "Vertical 9:16 cartoon animation, colorful 3D animated movie style, soft daylight, quiet Brazilian suburban street with houses, sidewalk and trees. Main character: friendly man in his thirties, short dark hair, blue t-shirt, jeans, small backpack. The dog: medium brown stray dog. Smooth camera, no text, no captions, no blood, characters never pass through each other.",
+  "takes": [
+    {"id": "1", "duracao": 12, "prompt": "An angry brown dog runs barking toward the man on the sidewalk. The man stops instantly and freezes like a tree, standing still with his arms close to his body, calm face. The dog slows down a few meters away, still barking. Camera slowly pushes in on the man."},
+    {"id": "2", "duracao": 12, "prompt": "The man stands still and lowers his gaze to the ground, avoiding the dog's eyes, then slowly turns his body sideways to the dog. The dog growls a few meters away. The man keeps his mouth closed and calm, no shouting. Medium shot, gentle camera drift."},
+    {"id": "3", "duracao": 12, "prompt": "The dog stops growling, loses interest, sniffs the ground and trots away down the street. The man slowly steps backward away from the dog, without turning his back, relieved expression. Wide shot of the street."},
+    {"id": "4", "duracao": 12, "prompt": "The dog lunges forward. The man quickly holds his backpack out in front of him as a shield, and the dog bites the backpack instead of the man, tugging it. The man stays protected behind the backpack. Dynamic medium shot, no injuries."},
+    {"id": "5", "duracao": 12, "prompt": "The man is lying face down curled up on the grass like a ball, knees tucked, both hands covering the back of his neck and ears, completely still. The dog sniffs near him, loses interest and walks away. Top-down camera slowly rising."},
+    {"id": "6", "duracao": 12, "prompt": "Inside a clean bright kitchen, the man washes a small scratch on his forearm under running tap water with soap foam, calm face. Then he walks into a small Brazilian public health clinic and a friendly nurse greets him. Warm light, gentle camera."}
+  ]
+}
