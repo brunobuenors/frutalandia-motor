@@ -1,0 +1,25 @@
+name: HF - gerar cena (Wan 2.2)
+on:
+  workflow_dispatch:
+    inputs:
+      imagem: { description: "Imagem inicial (caminho no repo)", required: true }
+      prompt: { description: "O que acontece na cena", required: true }
+      saida: { description: "Arquivo de saída (ex.: saidas/teste/hf/cena1.mp4)", required: true }
+      duracao: { description: "Segundos", required: false, default: "5" }
+permissions:
+  contents: write
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q gradio_client
+      - name: Gerar
+        env: { HF_TOKEN: "${{ secrets.HF_TOKEN }}", DURACAO: "${{ inputs.duracao }}" }
+        run: python scripts/hf/gerar_wan.py "${{ inputs.imagem }}" "${{ inputs.prompt }}" "${{ inputs.saida }}"
+      - name: Salvar
+        run: |
+          git config user.name "frutalandia-bot"; git config user.email "frutalandia-bot@users.noreply.github.com"
+          git add "${{ inputs.saida }}"; git commit -m "HF: ${{ inputs.saida }}"
+          for t in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
