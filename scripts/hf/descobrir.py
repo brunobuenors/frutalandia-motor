@@ -5,7 +5,7 @@ tok = os.environ.get("HF_TOKEN", "").strip()
 for sp in sys.argv[1:]:
     print("\n==========", sp, flush=True)
     try:
-        c = Client(sp, hf_token=tok, verbose=False)
+        c = Client(sp, token=tok)
         print(c.view_api(print_info=False, return_format="str"), flush=True)
     except Exception as e:
         print("ERRO:", repr(e)[:300], flush=True)
