@@ -1,0 +1,8 @@
+{
+  "episodio": "frutalandia-teste",
+  "estilo": "Vertical 9:16, high quality 3D animated movie style, Pixar-like lighting, vibrant colors, smooth cinematic motion. Keep both characters exactly as in the reference images.",
+  "takes": [
+    {"id": "1", "duracao": 5, "resolucao": "540p", "semente": 7, "refs": ["juca.jpg", "vitoria.jpg"],
+     "prompt": "At golden sunset on a marble balcony of a palace overlooking the colorful fruit city, Juca, the watermelon-head young man in a blue cap, blue shirt and backpack, shyly walks up to Vitoria, the elegant purple grape-head woman in a purple dress leaning on the balustrade. She turns and smiles at him, he takes off his cap nervously and smiles back. Soft romantic light, gentle camera push-in. The two characters never pass through each other. No text."}
+  ]
+}

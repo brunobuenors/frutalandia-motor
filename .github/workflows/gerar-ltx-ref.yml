@@ -1,0 +1,70 @@
+name: Gerar takes (LTX com referências)
+
+on:
+  workflow_dispatch:
+    inputs:
+      lote:
+        description: "Arquivo de takes (ex.: producao/vs-cachorro/takes.json)"
+        required: true
+      somente:
+        description: "Só estes takes, separados por vírgula (vazio = todos)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  ltx:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    concurrency: { group: ltx-ref, cancel-in-progress: false }
+    env:
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Conferir chaves do Kaggle
+        run: |
+          if [ -z "$KAGGLE_USERNAME" ] || [ -z "$KAGGLE_KEY" ]; then echo "::error::Cadastre KAGGLE_USERNAME e KAGGLE_KEY nos segredos"; exit 1; fi
+      - name: Instalar Kaggle CLI
+        run: |
+          pip install -q "kaggle==2.2.5"
+          mkdir -p ~/.kaggle ~/.config/kaggle
+          python -c "import json,os;d={'username':os.environ['KAGGLE_USERNAME'].strip().strip('\"'),'key':os.environ['KAGGLE_KEY'].strip().strip('\"')};[open(os.path.expanduser(p),'w').write(json.dumps(d)) for p in ('~/.kaggle/kaggle.json','~/.config/kaggle/kaggle.json')]"
+          chmod 600 ~/.kaggle/kaggle.json ~/.config/kaggle/kaggle.json
+          kaggle --version
+          kaggle kernels list --mine -v | head -3
+      - name: Montar e enviar o notebook
+        run: |
+          python scripts/ltx_ref/montar_kernel.py "${{ inputs.lote }}" "${{ inputs.somente }}" kernel
+          cat kernel/kernel-metadata.json
+          kaggle kernels push -p kernel --accelerator NvidiaTeslaT4
+      - name: Esperar o Kaggle terminar
+        run: |
+          K="$KAGGLE_USERNAME/frutalandia-ltx-ref"
+          sleep 60
+          for i in $(seq 1 330); do
+            S=$(kaggle kernels status "$K" 2>&1 | tail -1); echo "$(date +%H:%M) $S"
+            case "$S" in *COMPLETE*|*complete*) break;; *ERROR*|*error*|*CANCEL*|*cancel*) kaggle kernels output "$K" -p saida_kaggle || true; cat saida_kaggle/*.log 2>/dev/null | tail -60; exit 1;; esac
+            sleep 60
+          done
+      - name: Baixar e salvar os takes
+        run: |
+          K="$KAGGLE_USERNAME/frutalandia-ltx-ref"
+          kaggle kernels output "$K" -p saida_kaggle
+          EP=$(python -c "import json,sys;print(json.load(open('${{ inputs.lote }}'))['episodio'])")
+          mkdir -p "saidas/$EP/ltx-ref"
+          cp saida_kaggle/resultado/*.mp4 saida_kaggle/resultado/relatorio.json saida_kaggle/*.mp4 saida_kaggle/relatorio.json "saidas/$EP/ltx-ref/" 2>/dev/null || true
+          cat saida_kaggle/relatorio.json || true
+          git config user.name "frutalandia-bot"; git config user.email "frutalandia-bot@users.noreply.github.com"
+          git add "saidas/$EP/ltx-ref"
+          git diff --cached --quiet || git commit -m "$EP: takes LTX gerados"
+          for t in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+      - name: Guardar log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ltx-${{ github.run_number }}
+          path: saida_kaggle/
+          retention-days: 30
