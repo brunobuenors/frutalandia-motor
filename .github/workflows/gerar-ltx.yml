@@ -27,7 +27,13 @@ jobs:
         run: |
           if [ -z "$KAGGLE_USERNAME" ] || [ -z "$KAGGLE_KEY" ]; then echo "::error::Cadastre KAGGLE_USERNAME e KAGGLE_KEY nos segredos"; exit 1; fi
       - name: Instalar Kaggle CLI
-        run: pip install -q kaggle
+        run: |
+          pip install -q kaggle
+          mkdir -p ~/.kaggle ~/.config/kaggle
+          python -c "import json,os;d={'username':os.environ['KAGGLE_USERNAME'].strip().strip('\"'),'key':os.environ['KAGGLE_KEY'].strip().strip('\"')};[open(os.path.expanduser(p),'w').write(json.dumps(d)) for p in ('~/.kaggle/kaggle.json','~/.config/kaggle/kaggle.json')]"
+          chmod 600 ~/.kaggle/kaggle.json ~/.config/kaggle/kaggle.json
+          kaggle --version
+          kaggle kernels list --mine -v | head -3
       - name: Montar e enviar o notebook
         run: |
           python scripts/ltx/montar_kernel.py "${{ inputs.lote }}" "${{ inputs.somente }}" kernel
