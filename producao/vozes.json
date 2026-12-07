@@ -1,7 +1,7 @@
 {
   "narrador":    {"elevenlabs": "Bruno Bueno", "voice_id": "HpOwPK3MYazPp2sqidDy", "referencia": "audio/referencia-locutor-bruno-bueno.wav"},
   "juca":        {"elevenlabs": "Juca", "voice_id": "EYnvNCeqWLen5gA2ZezJ", "referencia": "audio/referencia-juca.wav"},
-  "dona-lurdes": {"elevenlabs": "salva com o nome Cida (renomear para Dona Lurdes)", "voice_id": "eA0Jnu1qlJBenFYnfg7G", "referencia": "audio/referencia-dona-lurdes.wav"},
+  "dona-lurdes": {"elevenlabs": "Dona Lurdes", "voice_id": "eA0Jnu1qlJBenFYnfg7G", "referencia": "audio/referencia-dona-lurdes.wav"},
   "cida":        {"elevenlabs": "a criar nesta conta", "voice_id": "", "referencia": "audio/referencia-cida.wav"},
   "conselheiro": {"elevenlabs": "Willian Borges Lisboa (biblioteca, não copiar)", "voice_id": "S6qveQlDQL4LesEnT2BR", "referencia": ""},
   "zeca":        {"elevenlabs": "Zel - Hero (biblioteca, não copiar)", "voice_id": "O4zHchxaTYyyLhoM3tNt", "referencia": ""}
