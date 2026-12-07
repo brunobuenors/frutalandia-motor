@@ -1,0 +1,8 @@
+{
+  "episodio": "cidade-corpo-teste",
+  "estilo": "High quality 3D animated movie style, cute stylized characters, soft cinematic lighting, smooth motion. Keep all characters exactly as in the first frame. Characters never pass through each other. No text, no captions.",
+  "takes": [
+    {"id": "1", "duracao": 12, "modo": "keyframes", "primeiro_quadro": "producao/cidade-corpo-teste/refs/turma.png", "largura": 1280, "altura": 720,
+     "prompt": "Inside a cozy city built inside the human body. The red blood cell delivery boy in the red cap smiles and walks forward happily, holding the glowing blue O2 bubble. The white blood cell guard in white armor raises his shield and looks around alert. The little platelet worker in the yellow hard hat waves cheerfully with his toolbox. On the right, the green spiky virus in the purple cape peeks from behind the wall with a sneaky grin, then hides. The big TV screen on the wall keeps showing the breakfast table and the little girl. Tiny red cells walk on the balconies in the background. Slow gentle camera push-in."}
+  ]
+}
