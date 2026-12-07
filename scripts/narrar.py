@@ -12,7 +12,9 @@ from gerar import git_salvar, log  # noqa: E402
 
 cfg = json.loads((ROOT / sys.argv[1]).read_text(encoding="utf-8"))
 saida = ROOT / cfg["saida"]; saida.mkdir(parents=True, exist_ok=True)
-VOZES = {"narrador": "audio/referencia-locutor-bruno-bueno.wav", "juca": "audio/referencia-juca.wav", "cida": "audio/referencia-cida.wav", "juca-antiga": "audio/referencia-juca-antiga.wav"}
+VOZES = {k: v["referencia"] for k, v in json.loads((ROOT / "producao/vozes.json").read_text(encoding="utf-8")).items() if v.get("referencia")}
+VOZES.setdefault("narrador", "audio/referencia-locutor-bruno-bueno.wav")
+VOZES["juca-antiga"] = "audio/referencia-juca-antiga.wav"
 ref = str(ROOT / cfg.get("referencia", VOZES["narrador"]))
 PRONUNCIA = json.loads((ROOT / "producao" / "pronuncia.json").read_text(encoding="utf-8")) if (ROOT / "producao" / "pronuncia.json").exists() else {}
 so = set(filter(None, (os.environ.get("SOMENTE") or "").replace(" ", "").split(",")))
