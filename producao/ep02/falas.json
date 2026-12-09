@@ -1,0 +1,10 @@
+{
+  "saida": "audio/ep02",
+  "falas": [
+    {"id": "narrador-virada", "texto": "A Cida salvou a loja. Mas uma pergunta ficou."},
+    {"id": "narrador-marca", "texto": "Dois sumiços. A mesma marca."},
+    {"id": "narrador-final", "texto": "Quem você acha que está levando essas pessoas? E nos siga para mais histórias."},
+    {"id": "juca-lurdes", "voz": "juca", "texto": "Dona Lurdes, eu acho que o seu marido falou a verdade."},
+    {"id": "juca-cafe", "voz": "juca", "texto": "Mais ou menos isso."}
+  ]
+}
